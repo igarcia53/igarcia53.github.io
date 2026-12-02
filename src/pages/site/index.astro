@@ -1,0 +1,106 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, siteStack } from '../../data/site';
+---
+
+<BaseLayout
+  title="Cómo está hecha esta web"
+  description="Stack y arquitectura del portafolio: Astro, colecciones de contenido, Bun y GitHub Pages."
+>
+  <PageHeader
+    eyebrow="Portafolio"
+    title="Cómo está hecha esta web"
+    description="Sitio estático personal y hub EdTech. Sin backend de aplicación: el contenido vive en el repo y el build publica HTML en GitHub Pages."
+  />
+
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    <section aria-labelledby="proposito">
+      <h2 id="proposito" class="text-2xl font-semibold tracking-tight">Propósito</h2>
+      <p class="mt-4 max-w-3xl text-pretty text-muted">
+        Reunir trayectoria, proyectos, guías EdTech y clips en un solo lugar, con URLs estables y sin
+        dependencia de un CMS. Quien clona el repo puede regenerar el sitio con Bun.
+      </p>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="stack">
+      <h2 id="stack" class="text-2xl font-semibold tracking-tight">Stack</h2>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          siteStack.map((item) => (
+            <div class="rounded-lg border border-line p-4">
+              <dt class="font-mono text-xs tracking-widest text-accent uppercase">{item.label}</dt>
+              <dd class="mt-2 text-sm text-pretty text-muted">{item.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="arquitectura">
+      <h2 id="arquitectura" class="text-2xl font-semibold tracking-tight">Arquitectura</h2>
+      <p class="mt-4 max-w-3xl text-pretty text-muted">
+        Las colecciones en <code class="font-mono text-sm">src/content/</code> se validan con Zod. El
+        build genera páginas; lo marcado como <code class="font-mono text-sm">draft</code> no sale a
+        producción. El progreso de lecciones se guarda solo en el navegador.
+      </p>
+
+      <ol class="mt-8 max-w-3xl space-y-4">
+        <li class="rounded-lg border border-line p-4">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">1 · Contenido</p>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            work, projects, blog, courses, lessons, videos — Markdown/MDX con frontmatter tipado.
+          </p>
+        </li>
+        <li class="rounded-lg border border-line p-4">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">2 · Páginas Astro</p>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Listados, detalle, hub EdTech, Media, QORASUITE y esta página. Componentes compartidos
+            (header, embeds, progreso).
+          </p>
+        </li>
+        <li class="rounded-lg border border-line p-4">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">3 · Build y deploy</p>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            <code class="font-mono text-sm">bun run check</code> y
+            <code class="font-mono text-sm">bun run build</code> en Actions; se publica solo
+            <code class="font-mono text-sm">dist/</code>, incluido el archivo anterior en
+            <code class="font-mono text-sm">/legacy-v1/</code>.
+          </p>
+        </li>
+      </ol>
+
+      <div class="mt-8 overflow-x-auto rounded-lg border border-line p-5" aria-hidden="true">
+        <pre class="font-mono text-xs leading-relaxed text-muted md:text-sm">
+{`contenido (md/mdx)
+        │
+        ▼
+ colecciones + Zod ──► páginas Astro ──► dist/ ──► GitHub Pages
+        │
+   videos URL ──► embeds
+   lessons ──► progreso localStorage`}
+        </pre>
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="comandos">
+      <h2 id="comandos" class="text-2xl font-semibold tracking-tight">Comandos</h2>
+      <ul class="mt-4 max-w-3xl space-y-2 font-mono text-sm text-muted">
+        <li>bun install</li>
+        <li>bun run check</li>
+        <li>bun run dev</li>
+        <li>bun run build</li>
+        <li>bun run preview</li>
+      </ul>
+      <p class="mt-6">
+        <a href="/qorasuite/" class="text-sm text-accent underline underline-offset-4">
+          Ver el caso QORASUITE
+        </a>
+        <span class="text-muted"> · </span>
+        <a href={`mailto:${site.email}`} class="text-sm text-accent underline underline-offset-4">
+          Contacto
+        </a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

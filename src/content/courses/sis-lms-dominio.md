@@ -13,4 +13,4 @@ modules:
   - Operación
 ---
 
-QORASUITE y la mayoría de ecosistemas EdTech unen un SIS (matrícula, planes, periodos) con un LMS (cursos, actividades, calificaciones). Estas lecciones marcan el límite entre ambos para que la integración no duplique la verdad.
+QORASUITE y la mayoría de ecosistemas EdTech unen un SIS (matrícula, planes, periodos) con un LMS (cursos, actividades, calificaciones) y una capa de Campus. Estas lecciones marcan el límite entre dominios para que la integración no duplique la verdad. Caso de producto: [/qorasuite/](/qorasuite/).

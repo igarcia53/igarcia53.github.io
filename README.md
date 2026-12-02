@@ -1,35 +1,44 @@
 # Portafolio de Ivan Garcia Vega
 
-Sitio personal en Astro 7, salida estática. La versión publicada anterior queda en `legacy-v1/` y el build la copia a `dist/legacy-v1/` para que siga disponible en `/legacy-v1`.
+Sitio personal en Astro 7, salida estática. Toolchain con **Bun**. La versión publicada anterior queda en `legacy-v1/` y el build la copia a `dist/legacy-v1/` para que siga disponible en `/legacy-v1`.
+
+Explicación pública del stack: [/site/](https://igarcia53.github.io/site/). Caso de producto: [/qorasuite/](https://igarcia53.github.io/qorasuite/).
 
 ## Requisitos
 
-Node.js 22 o superior.
+- Bun 1.1 o superior (desarrollo y CI).
+- Node.js 22 o superior (compatible con el toolchain de Astro).
 
 ## Comandos
 
 ```bash
-npm install
-npm run check    # genera los tipos de Astro y luego ejecuta tsc
-npm run dev      # http://localhost:4321
-npm run build    # genera dist/ y copia legacy-v1
-npm run preview  # sirve dist/ en local
+bun install
+bun run check    # genera los tipos de Astro y luego ejecuta tsc
+bun run dev      # http://localhost:4321
+bun run build    # genera dist/ y copia legacy-v1
+bun run preview  # sirve dist/ en local
 ```
 
-`npm run check` ejecuta `astro sync` antes de `tsc`. En un checkout limpio esa carpeta `.astro/` no existe, y sin ella las colecciones quedan sin tipo.
+`bun run check` ejecuta `astro sync` antes de `tsc`. En un checkout limpio esa carpeta `.astro/` no existe, y sin ella las colecciones quedan sin tipo.
 
-## Contenido
+## Arquitectura
 
-Las colecciones viven en `src/content/` y se validan en `src/content.config.ts`.
+1. **Contenido** en `src/content/`, validado en `src/content.config.ts` (Zod).
+2. **Páginas** Astro en `src/pages/` leen colecciones vía `src/lib/content.ts`.
+3. **Build** estático → `dist/`; GitHub Actions publica solo ese directorio.
+
+Colecciones:
 
 - `work`: trayectoria
-- `projects`: proyectos. `draft: true` no genera página
-- `blog`: notas. `draft: true` queda fuera del listado y del RSS
-- `courses` y `lessons`: hub EdTech en `/learn` (campo opcional `videoUrl` en lecciones)
-- `videos`: clips de TikTok/YouTube en `/media` (solo URL; sin subir archivos)
+- `projects`: proyectos (`draft: true` no genera página)
+- `blog`: notas (`draft: true` fuera del listado y del RSS)
+- `courses` y `lessons`: hub EdTech en `/learn` (campo opcional `videoUrl`)
+- `videos`: clips TikTok/YouTube en `/media` (solo URL)
+
+Páginas dedicadas (no son colecciones): `/qorasuite/`, `/site/`.
 
 Las etiquetas tienen página propia (`/projects/etiqueta/...` y `/blog/etiqueta/...`). No hay buscador: el archivo publicado no justifica un índice aparte.
 
 ## Deploy
 
-El workflow de GitHub Actions, en cada push a `master`, instala dependencias, ejecuta `npm run build` y publica solo `dist/` en GitHub Pages. La raíz del sitio nuevo reemplaza https://igarcia53.github.io/ y el archivo anterior queda en https://igarcia53.github.io/legacy-v1/.
+El workflow de GitHub Actions, en cada push a `master`, instala con Bun (`bun install --frozen-lockfile`), ejecuta `bun run check` y `bun run build`, y publica `dist/` en GitHub Pages. La raíz del sitio reemplaza https://igarcia53.github.io/ y el archivo anterior queda en https://igarcia53.github.io/legacy-v1/.

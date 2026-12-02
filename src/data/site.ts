@@ -13,6 +13,8 @@ export const site = {
   ogImageAlt: 'Ivan Garcia Vega, EduSynth, LMS e integraciones EdTech.',
   locale: 'es',
   ogLocale: 'es_PE',
+  qorasuiteUrl: 'https://qorasuite.com',
+  edusynthUrl: 'https://edusynth.info',
 } as const;
 
 export const knowsAbout = [
@@ -28,11 +30,23 @@ export const knowsAbout = [
   'Docker',
   'EdTech',
   'SIS',
+  'Inertia.js',
+  'Vue.js',
+] as const;
+
+export const siteStack = [
+  { label: 'Astro 7', detail: 'Sitio estático, rutas y MDX' },
+  { label: 'Content Collections', detail: 'Markdown tipado con Zod' },
+  { label: 'Tailwind CSS 4', detail: 'Estilos y tema claro/oscuro' },
+  { label: 'TypeScript', detail: 'Tipos en build y check' },
+  { label: 'Bun', detail: 'Instalación, scripts y CI' },
+  { label: 'GitHub Pages', detail: 'Deploy desde Actions' },
 ] as const;
 
 export const nav = [
   { href: '/', label: 'Inicio' },
   { href: '/work/', label: 'Trayectoria' },
+  { href: '/qorasuite/', label: 'QORA' },
   { href: '/projects/', label: 'Proyectos' },
   { href: '/blog/', label: 'Blog' },
   { href: '/learn/', label: 'EdTech' },
@@ -46,7 +60,7 @@ export const skills = [
   },
   {
     label: 'Desarrollo',
-    items: ['PHP', 'Laravel', 'JavaScript', 'Ruby'],
+    items: ['PHP', 'Laravel', 'JavaScript', 'Ruby', 'Vue', 'Inertia'],
   },
   {
     label: 'Datos',
@@ -58,6 +72,6 @@ export const skills = [
   },
   {
     label: 'Plataformas',
-    items: ['Moodle (MCCC)', 'Google Workspace'],
+    items: ['Moodle (MCCC)', 'QORASUITE', 'Google Workspace'],
   },
 ] as const;

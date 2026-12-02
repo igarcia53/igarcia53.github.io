@@ -15,4 +15,4 @@ Con el dueño de cada dato claro, define el **contrato**:
 3. **Dirección del flujo.** Matrícula SIS→LMS; consolidado de notas LMS→SIS (si aplica). Documenta también qué no se sincroniza.
 4. **Momento.** ¿Al matricular? ¿Cada noche? ¿Al cerrar el periodo? El timing evita que un alumno vea el aula un día y desaparezca al siguiente sin explicación.
 
-Si trabajas en un ecosistema tipo QORASUITE, este contrato es la frontera del producto: unificar la experiencia no implica mezclar las tablas ni los roles de cada capa.
+Si trabajas en un ecosistema tipo QORASUITE, este contrato es la frontera del producto: unificar la experiencia no implica mezclar las tablas ni los roles de cada capa. El caso completo —SIS, LMS y Campus con capacidades tipo ERP, Laravel/Vue/Inertia, multitenant multi-DB— está en [/qorasuite/](/qorasuite/).

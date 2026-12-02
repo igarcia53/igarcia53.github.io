@@ -1,0 +1,166 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout
+  title="QORASUITE"
+  description="Caso de producto: ecosistema SIS, LMS y Campus (capacidades tipo ERP) construido con Laravel, Vue e Inertia, multitenant multi-DB."
+>
+  <PageHeader
+    eyebrow="EduSynth · Producto"
+    title="QORASUITE"
+    description="Plataforma educativa integral: una identidad, un acceso y datos coherentes de punta a punta. Como cofundador de EduSynth diseñé e implementé el sistema de extremo a extremo."
+  />
+
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    <section aria-labelledby="problema">
+      <h2 id="problema" class="text-2xl font-semibold tracking-tight">El problema</h2>
+      <p class="mt-4 max-w-3xl text-pretty text-muted">
+        Admisiones en un sistema, matrículas en otro, calificaciones en una hoja y finanzas en un
+        tercero. Cada área opera por su cuenta y nadie tiene el cuadro completo. QORASUITE nace para
+        cerrar esas islas sin obligar a la institución a abandonar su modelo educativo.
+      </p>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="capas">
+      <h2 id="capas" class="text-2xl font-semibold tracking-tight">Tres capas, un ecosistema</h2>
+      <p class="mt-3 max-w-3xl text-pretty text-muted">
+        El producto se organiza como <span class="text-ink">SIS + LMS + Campus</span>. La operación de
+        Campus concentra capacidades tipo <span class="text-ink">ERP</span>: personas, instalaciones,
+        finanzas y comunidad bajo la misma identidad.
+      </p>
+      <ul class="mt-8 grid gap-4 md:grid-cols-3">
+        <li class="rounded-lg border border-line p-5">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">SIS</p>
+          <h3 class="mt-2 text-lg font-semibold tracking-tight">Gestión académica</h3>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Del aspirante al egresado: expedientes, matrícula, periodos, notas consolidadas y
+            trazabilidad institucional.
+          </p>
+        </li>
+        <li class="rounded-lg border border-line p-5">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">LMS</p>
+          <h3 class="mt-2 text-lg font-semibold tracking-tight">Aprendizaje</h3>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Aulas, rutas, actividades, certificados y acompañamiento; el campus virtual como capa de
+            enseñanza, no como silo.
+          </p>
+        </li>
+        <li class="rounded-lg border border-line p-5">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">Campus · ERP</p>
+          <h3 class="mt-2 text-lg font-semibold tracking-tight">Operación</h3>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Personas, instalaciones, comunidad y procesos administrativos/financieros que sostienen el
+            día a día del campus.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="stack-qora">
+      <h2 id="stack-qora" class="text-2xl font-semibold tracking-tight">Stack técnico</h2>
+      <p class="mt-4 max-w-3xl text-pretty text-muted">
+        Aplicación monolítica moderna: API y dominio en <span class="text-ink">Laravel</span>,
+        interfaz en <span class="text-ink">Vue.js</span> servida con
+        <span class="text-ink">Inertia.js</span> (sin SPA desacoplada a medias). Arquitectura
+        <span class="text-ink">multitenant</span> con <span class="text-ink">multi-DB</span>: cada
+        institución (tenant) aísla datos sin mezclar esquemas operativos.
+      </p>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg border border-line p-4">
+          <dt class="font-mono text-xs tracking-widest text-accent uppercase">Backend</dt>
+          <dd class="mt-2 text-sm text-muted">Laravel · PHP · APIs e Inertia</dd>
+        </div>
+        <div class="rounded-lg border border-line p-4">
+          <dt class="font-mono text-xs tracking-widest text-accent uppercase">Frontend</dt>
+          <dd class="mt-2 text-sm text-muted">Vue.js · Inertia.js</dd>
+        </div>
+        <div class="rounded-lg border border-line p-4">
+          <dt class="font-mono text-xs tracking-widest text-accent uppercase">Tenancy</dt>
+          <dd class="mt-2 text-sm text-muted">Multitenant · una base por institución</dd>
+        </div>
+        <div class="rounded-lg border border-line p-4">
+          <dt class="font-mono text-xs tracking-widest text-accent uppercase">Dominio</dt>
+          <dd class="mt-2 text-sm text-muted">SIS · LMS · Campus (ERP operativo)</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="arquitectura-qora">
+      <h2 id="arquitectura-qora" class="text-2xl font-semibold tracking-tight">Arquitectura a alto nivel</h2>
+      <p class="mt-4 max-w-3xl text-pretty text-muted">
+        El borde resuelve el tenant; el dominio aplica las reglas SIS/LMS/Campus; la persistencia va a
+        la base de esa institución. Sin secretos ni detalle propietario: solo el contrato entre capas.
+      </p>
+      <div class="mt-8 overflow-x-auto rounded-lg border border-line p-5">
+        <pre class="font-mono text-xs leading-relaxed text-muted md:text-sm">
+{`  Usuario ──► App (Laravel + Inertia/Vue)
+                    │
+                    ├─ Resolver tenant (institución)
+                    │
+                    ├─ Dominio
+                    │    SIS  ·  LMS  ·  Campus/ERP
+                    │
+                    └─ DB del tenant (multi-DB)
+                         datos aislados por institución`}
+        </pre>
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="aporte">
+      <h2 id="aporte" class="text-2xl font-semibold tracking-tight">Mi aporte</h2>
+      <div class="mt-4 max-w-3xl space-y-4 text-pretty text-muted">
+        <p>
+          Más allá del rol de cofundador, construí el sistema: modelado de dominio, tenancy y
+          multi-DB, pantallas Inertia, integraciones y el camino hasta un despliegue operable.
+        </p>
+        <p>
+          El mismo criterio que enseño en el hub EdTech —fuente de verdad, contratos entre SIS y LMS,
+          operación sin mezclar capas— es el que sostiene QORASUITE en producción.
+        </p>
+      </div>
+      <ul class="mt-6 max-w-3xl list-disc space-y-2 pl-5 text-pretty text-muted">
+        <li>Arquitectura multitenant y separación de datos por institución.</li>
+        <li>Unificación SIS / LMS / Campus sin duplicar la verdad de cada dato.</li>
+        <li>Frontend Vue acoplado al backend Laravel vía Inertia.</li>
+        <li>Enfoque en operación real: entornos, secretos, soporte y evolución del producto.</li>
+      </ul>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-12" aria-labelledby="cta-qora">
+      <h2 id="cta-qora" class="text-2xl font-semibold tracking-tight">Ver el producto</h2>
+      <p class="mt-3 max-w-2xl text-pretty text-muted">
+        Sitio del producto y conversación directa si quieres profundizar en arquitectura o adopción.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={site.qorasuiteUrl}
+          class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir qorasuite.com
+        </a>
+        <a
+          href={site.edusynthUrl}
+          class="rounded-full border border-line px-4 py-2 text-sm font-medium"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          EduSynth
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="rounded-full border border-line px-4 py-2 text-sm font-medium"
+        >
+          Conversemos
+        </a>
+        <a href="/learn/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">
+          Hub EdTech
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

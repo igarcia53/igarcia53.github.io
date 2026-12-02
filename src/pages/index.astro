@@ -43,6 +43,7 @@ const courseCards = await Promise.all(
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="/work/" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper">Ver trayectoria</a>
         <a href="/projects/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">Ver proyectos</a>
+        <a href="/qorasuite/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">QORA</a>
         <a href="/learn/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">EdTech</a>
         <a href="/media/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">Media</a>
       </div>
@@ -53,8 +54,8 @@ const courseCards = await Promise.all(
     <h2 id="enfoque" class="text-2xl font-semibold tracking-tight">Enfoque</h2>
     <div class="mt-6 max-w-3xl space-y-4 text-pretty">
       <p>
-        Como cofundador de EduSynth lidero QORASUITE, un ecosistema que unifica la gestión académica (SIS) y
-        el aprendizaje virtual (LMS). El trabajo recorre tres capas de todo sistema educativo.
+        Como cofundador de EduSynth construí QORASUITE, un ecosistema que unifica SIS, LMS y Campus
+        (operación con capacidades tipo ERP). El trabajo recorre tres capas de todo sistema educativo.
       </p>
       <ul class="list-disc space-y-3 pl-5 text-pretty">
         <li>
@@ -83,6 +84,9 @@ const courseCards = await Promise.all(
       >
         Conversemos
       </a>
+      <a href="/qorasuite/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">
+        Caso QORASUITE
+      </a>
       <a
         href={site.cvPath}
         class="rounded-full border border-line px-4 py-2 text-sm font-medium"
@@ -91,6 +95,32 @@ const courseCards = await Promise.all(
       >
         Descargar CV
       </a>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="qora-home">
+    <div class="mx-auto max-w-5xl px-5 py-16">
+      <div class="flex items-end justify-between gap-4">
+        <h2 id="qora-home" class="text-2xl font-semibold tracking-tight">QORASUITE</h2>
+        <a href="/qorasuite/" class="text-sm text-accent underline underline-offset-4">Ver el caso</a>
+      </div>
+      <p class="mt-3 max-w-2xl text-pretty text-muted">
+        SIS, LMS y Campus en un solo ecosistema — Laravel, Vue e Inertia, multitenant multi-DB — construido
+        de extremo a extremo en EduSynth.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/qorasuite/" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper">
+          Arquitectura y aporte
+        </a>
+        <a
+          href={site.qorasuiteUrl}
+          class="rounded-full border border-line px-4 py-2 text-sm font-medium"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          qorasuite.com
+        </a>
+      </div>
     </div>
   </section>
 

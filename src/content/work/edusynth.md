@@ -1,7 +1,7 @@
 ---
 title: Cofundador
 company: EduSynth
-summary: Lidero el desarrollo de QORASUITE, un ecosistema que unifica gestión académica (SIS) y aprendizaje virtual (LMS).
+summary: Diseño e implementación de QORASUITE (SIS, LMS y Campus con capacidades tipo ERP) en Laravel, Vue e Inertia, multitenant multi-DB.
 startDate: 2025-01-01
 tags:
   - EdTech
@@ -10,8 +10,10 @@ tags:
   - APIs
   - PHP
   - Laravel
+  - Vue
+  - Inertia
 ---
 
-Como cofundador de EduSynth lidero el desarrollo de QORASUITE: arquitectura de integraciones, backend sobre LMS y el modelado de datos que conecta la gestión académica con el campus virtual.
+Como cofundador de EduSynth construí QORASUITE de extremo a extremo: un ecosistema que unifica gestión académica (SIS), aprendizaje virtual (LMS) y operación de Campus —incluida la capa tipo ERP de personas, instalaciones y finanzas— bajo una sola identidad.
 
-El trabajo recorre APIs, sincronización entre sistemas, componentes a medida y despliegues listos para operar. El foco es que instituciones y empresas puedan diseñar, integrar y escalar su plataforma de aprendizaje desde la base hasta producción.
+El stack es Laravel con Vue.js a través de Inertia.js, en arquitectura multitenant con multi-DB. El trabajo cubre dominio, tenancy, integraciones y despliegues listos para operar. Detalle del caso en [/qorasuite/](/qorasuite/) y en [qorasuite.com](https://qorasuite.com).

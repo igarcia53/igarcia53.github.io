@@ -20,17 +20,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
-          cache: npm
+          bun-version: 1.4.5
       - name: Install
-        run: npm ci
+        run: bun install --frozen-lockfile
       - name: Check
-        run: npm run check
+        run: bun run check
       - name: Build
-        run: npm run build
+        run: bun run build
       - name: Verify artifact
         run: |
           test -s dist/index.html
@@ -39,11 +38,15 @@ jobs:
           test -s dist/blog/index.html
           test -s dist/learn/index.html
           test -s dist/media/index.html
+          test -s dist/site/index.html
+          test -s dist/qorasuite/index.html
           test -s dist/learn/integraciones-lms/03-autenticacion/index.html
           test -s dist/learn/integraciones-lms/04-errores-reintentos/index.html
           test -s dist/learn/componentes-moodle/03-prueba-en-campus/index.html
           test -s dist/learn/sis-lms-dominio/index.html
           test -s dist/learn/sis-lms-dominio/01-que-es-cada-sistema/index.html
+          test -s dist/learn/campus-operable/index.html
+          test -s dist/learn/campus-operable/01-entornos/index.html
           test -s dist/legacy-v1/index.html
           test -s dist/sitemap-index.xml
           test -s dist/sitemap-0.xml
