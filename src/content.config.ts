@@ -118,7 +118,57 @@ const lessons = defineCollection({
     order: z.number().int().positive(),
     duration: z.string().min(1).optional(),
     draft: z.boolean().default(false),
+    videoUrl: z.string().url().optional(),
   }),
 });
 
-export const collections = { blog, projects, work, courses, lessons };
+const videos = defineCollection({
+  loader: glob({ base: './src/content/videos', pattern: '**/*.{md,mdx}' }),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      summary: z.string().default(''),
+      date: z.coerce.date(),
+      url: z.string().url(),
+      platform: z.enum(['tiktok', 'youtube']).optional(),
+      tags: z.array(z.string().min(1)).default([]),
+      draft: z.boolean().default(false),
+      featured: z.boolean().default(false),
+    })
+    .superRefine((value, ctx) => {
+      rejectDuplicates(value.tags, 'tags', ctx);
+      const host = (() => {
+        try {
+          return new URL(value.url).hostname.toLowerCase();
+        } catch {
+          return '';
+        }
+      })();
+      const looksYoutube =
+        host.includes('youtube.com') || host === 'youtu.be' || host === 'www.youtu.be';
+      const looksTiktok = host.includes('tiktok.com');
+      if (!value.platform && !looksYoutube && !looksTiktok) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'url debe ser de YouTube o TikTok, o declara platform.',
+          path: ['url'],
+        });
+      }
+      if (value.platform === 'youtube' && looksTiktok) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'platform youtube no coincide con una URL de TikTok.',
+          path: ['platform'],
+        });
+      }
+      if (value.platform === 'tiktok' && looksYoutube) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'platform tiktok no coincide con una URL de YouTube.',
+          path: ['platform'],
+        });
+      }
+    }),
+});
+
+export const collections = { blog, projects, work, courses, lessons, videos };

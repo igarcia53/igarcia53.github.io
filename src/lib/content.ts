@@ -7,6 +7,7 @@ export type Post = CollectionEntry<'blog'>;
 export type Job = CollectionEntry<'work'>;
 export type Course = CollectionEntry<'courses'>;
 export type Lesson = CollectionEntry<'lessons'>;
+export type Video = CollectionEntry<'videos'>;
 
 let publicationCheck: Promise<void> | undefined;
 
@@ -21,11 +22,12 @@ function ensurePublicationRules(): Promise<void> {
 }
 
 async function assertPublicationRules(): Promise<void> {
-  const [projects, posts, courses, lessons] = await Promise.all([
+  const [projects, posts, courses, lessons, videos] = await Promise.all([
     getCollection('projects'),
     getCollection('blog'),
     getCollection('courses'),
     getCollection('lessons'),
+    getCollection('videos'),
   ]);
 
   assertTagSlugs(
@@ -35,6 +37,10 @@ async function assertPublicationRules(): Promise<void> {
   assertTagSlugs(
     'blog',
     posts.filter((entry) => !entry.data.draft),
+  );
+  assertTagSlugs(
+    'videos',
+    videos.filter((entry) => !entry.data.draft),
   );
 
   const publishedCourses = new Map(
@@ -107,6 +113,12 @@ export async function getJobs(): Promise<Job[]> {
 export async function getCourses(): Promise<Course[]> {
   await ensurePublicationRules();
   const entries = await getCollection('courses', ({ data }) => !data.draft);
+  return byDateDesc(entries);
+}
+
+export async function getVideos(): Promise<Video[]> {
+  await ensurePublicationRules();
+  const entries = await getCollection('videos', ({ data }) => !data.draft);
   return byDateDesc(entries);
 }
 

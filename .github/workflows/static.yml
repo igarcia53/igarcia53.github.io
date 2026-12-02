@@ -38,6 +38,12 @@ jobs:
           test -s dist/projects/index.html
           test -s dist/blog/index.html
           test -s dist/learn/index.html
+          test -s dist/media/index.html
+          test -s dist/learn/integraciones-lms/03-autenticacion/index.html
+          test -s dist/learn/integraciones-lms/04-errores-reintentos/index.html
+          test -s dist/learn/componentes-moodle/03-prueba-en-campus/index.html
+          test -s dist/learn/sis-lms-dominio/index.html
+          test -s dist/learn/sis-lms-dominio/01-que-es-cada-sistema/index.html
           test -s dist/legacy-v1/index.html
           test -s dist/sitemap-index.xml
           test -s dist/sitemap-0.xml

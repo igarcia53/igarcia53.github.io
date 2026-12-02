@@ -1,0 +1,52 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVideos } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+import { detectPlatform } from '../../lib/video';
+
+const videos = await getVideos();
+---
+
+<BaseLayout
+  title="Media"
+  description="Videos cortos sobre LMS, integraciones EdTech y operación de plataformas educativas."
+>
+  <PageHeader
+    eyebrow="TikTok · YouTube"
+    title="Media"
+    description="Clips sobre arquitectura de integraciones, Moodle y el trabajo diario en EdTech. Cada pieza enlaza al original."
+  />
+  <div class="mx-auto max-w-5xl px-5 py-12">
+    {
+      videos.length === 0 ? (
+        <p class="text-muted">No hay videos publicados.</p>
+      ) : (
+        <ul class="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+          {videos.map((video) => {
+            const platform = video.data.platform ?? detectPlatform(video.data.url) ?? undefined;
+            return (
+              <li>
+                <p class="font-mono text-xs tracking-wide text-muted uppercase">
+                  {platform ?? 'Video'}
+                  {` · ${formatDate(video.data.date)}`}
+                </p>
+                <div class="mt-4">
+                  <VideoEmbed
+                    url={video.data.url}
+                    title={video.data.title}
+                    platform={platform}
+                  />
+                </div>
+                {video.data.summary && (
+                  <p class="mt-3 max-w-prose text-sm text-pretty text-muted">{video.data.summary}</p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>

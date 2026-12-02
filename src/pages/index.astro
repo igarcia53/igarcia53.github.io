@@ -1,19 +1,24 @@
 ---
 import EntryCard from '../components/EntryCard.astro';
 import Period from '../components/Period.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
 import { site, skills } from '../data/site';
-import { getCourses, getJobs, getLessons, getPosts, getProjects } from '../lib/content';
+import { getCourses, getJobs, getLessons, getPosts, getProjects, getVideos } from '../lib/content';
 import { formatDate, levelLabel } from '../lib/format';
+import { detectPlatform } from '../lib/video';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = await getProjects();
 const posts = await getPosts();
 const jobs = await getJobs();
 const courses = await getCourses();
+const videos = await getVideos();
 const featured = projects.filter((project) => project.data.featured);
 const projectPreview = (featured.length > 0 ? featured : projects).slice(0, 3);
 const postPreview = posts.slice(0, 3);
 const jobPreview = jobs.slice(0, 4);
+const featuredVideos = videos.filter((video) => video.data.featured);
+const videoPreview = (featuredVideos.length > 0 ? featuredVideos : videos).slice(0, 3);
 
 const courseCards = await Promise.all(
   courses.map(async (course) => {
@@ -26,19 +31,20 @@ const courseCards = await Promise.all(
 <BaseLayout title={site.name} description={site.description}>
   <section class="border-b border-line">
     <div class="mx-auto max-w-5xl px-5 py-16 md:py-24">
-      <p class="font-mono text-xs tracking-widest text-accent uppercase">Arquitectura, LMS e infraestructura</p>
+      <p class="font-mono text-xs tracking-widest text-accent uppercase">EdTech · LMS · Integraciones</p>
       <h1 id="ivan" class="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">
         {site.name}
       </h1>
       <p class="mt-4 text-xl">{site.role}</p>
       <p class="mt-4 max-w-2xl text-lg text-pretty text-muted">
-        Uno la arquitectura de software con el trabajo sobre LMS: diseño integraciones, desarrollo las
-        plataformas y dejo la infraestructura lista para operarlas.
+        Más de 10 años ayudando a instituciones y empresas a diseñar, integrar y escalar plataformas de
+        aprendizaje: desde la arquitectura de APIs hasta un campus listo para operar.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="/work/" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper">Ver trayectoria</a>
         <a href="/projects/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">Ver proyectos</a>
         <a href="/learn/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">EdTech</a>
+        <a href="/media/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">Media</a>
       </div>
     </div>
   </section>
@@ -47,28 +53,45 @@ const courseCards = await Promise.all(
     <h2 id="enfoque" class="text-2xl font-semibold tracking-tight">Enfoque</h2>
     <div class="mt-6 max-w-3xl space-y-4 text-pretty">
       <p>
-        Ingeniero en Sistemas Computacionales con más de 10 años en e-learning. El trabajo recorre tres capas
-        del mismo sistema: la arquitectura de las integraciones y las APIs, el desarrollo sobre LMS (PHP,
-        Laravel, JavaScript, Ruby, MySQL y SQL Server) y la infraestructura de esos entornos (Docker, Git y
-        WSL).
+        Como cofundador de EduSynth lidero QORASUITE, un ecosistema que unifica la gestión académica (SIS) y
+        el aprendizaje virtual (LMS). El trabajo recorre tres capas de todo sistema educativo.
       </p>
+      <ul class="list-disc space-y-3 pl-5 text-pretty">
+        <li>
+          <span class="font-medium text-ink">Arquitectura e integraciones.</span> Diseño de APIs y
+          sincronización de datos entre plataformas LMS y sistemas externos.
+        </li>
+        <li>
+          <span class="font-medium text-ink">Backend y LMS.</span> Soluciones a medida y plugins con PHP,
+          Laravel, Ruby y JavaScript, con certificación internacional MCCC en Moodle.
+        </li>
+        <li>
+          <span class="font-medium text-ink">Datos e infraestructura.</span> Modelado en MySQL y SQL Server, y
+          despliegues listos para operar con Docker y Git.
+        </li>
+      </ul>
       <p>
-        En UVirtual desarrollo componentes de Moodle. Antes, en SAEKO, diseñé arquitecturas de integración con
-        PHP y Ruby. En Cypher Learning el foco fue la operación de programas formativos con clientes, soporte
-        y educación. La certificación MCCC en Moodle y el uso de Google Workspace forman parte de ese
-        recorrido.
+        En UVirtual, SAEKO y Cypher Learning he trabajado tanto en la ingeniería de componentes Moodle como en
+        la operación directa con clientes. Si buscas integrar tu LMS, optimizar la plataforma o llevar la
+        infraestructura educativa al siguiente nivel, conversemos o revisa las guías en el hub EdTech.
       </p>
     </div>
-    <p class="mt-6">
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={`mailto:${site.email}`}
+        class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper"
+      >
+        Conversemos
+      </a>
       <a
         href={site.cvPath}
-        class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper"
+        class="rounded-full border border-line px-4 py-2 text-sm font-medium"
         target="_blank"
         rel="noopener noreferrer"
       >
         Descargar CV
       </a>
-    </p>
+    </div>
   </section>
 
   <section class="border-t border-line" aria-labelledby="oficio">
@@ -154,7 +177,10 @@ const courseCards = await Promise.all(
         <h2 id="edtech" class="text-2xl font-semibold tracking-tight">EdTech</h2>
         <a href="/learn/" class="text-sm text-accent underline underline-offset-4">Abrir el hub</a>
       </div>
-      <p class="mt-3 max-w-2xl text-muted">Guías y laboratorios para estructurar trabajo sobre LMS e integraciones.</p>
+      <p class="mt-3 max-w-2xl text-muted">
+        Guías y laboratorios sobre integraciones LMS, componentes Moodle y el límite entre SIS y campus
+        virtual.
+      </p>
       <ul class="mt-6 grid gap-4 md:grid-cols-2">
         {
           courseCards.length === 0 ? (
@@ -178,6 +204,32 @@ const courseCards = await Promise.all(
           )
         }
       </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="media">
+    <div class="mx-auto max-w-5xl px-5 py-16">
+      <div class="flex items-end justify-between gap-4">
+        <h2 id="media" class="text-2xl font-semibold tracking-tight">Media</h2>
+        <a href="/media/" class="text-sm text-accent underline underline-offset-4">Ver todos</a>
+      </div>
+      <p class="mt-3 max-w-2xl text-muted">Clips cortos sobre LMS, integraciones y operación EdTech.</p>
+      {
+        videoPreview.length === 0 ? (
+          <p class="mt-6 text-muted">No hay videos publicados.</p>
+        ) : (
+          <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {videoPreview.map((video) => {
+              const platform = video.data.platform ?? detectPlatform(video.data.url) ?? undefined;
+              return (
+                <li>
+                  <VideoEmbed url={video.data.url} title={video.data.title} platform={platform} />
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
     </div>
   </section>
 

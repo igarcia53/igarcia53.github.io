@@ -1,10 +1,12 @@
 ---
 import { getEntry, render } from 'astro:content';
 import LessonProgress from '../../../components/LessonProgress.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCourses, getLessons, lessonPath, lessonSlug, type Lesson } from '../../../lib/content';
 import { kindLabel } from '../../../lib/format';
 import { requireSite } from '../../../lib/origin';
+import { detectPlatform } from '../../../lib/video';
 
 export async function getStaticPaths() {
   const courses = await getCourses();
@@ -74,6 +76,17 @@ const courseUrl = new URL(coursePath, origin).href;
       <div class="mt-6">
         <LessonProgress lessonId={lesson.id} />
       </div>
+      {
+        lesson.data.videoUrl && (
+          <div class="mt-8">
+            <VideoEmbed
+              url={lesson.data.videoUrl}
+              title={lesson.data.title}
+              platform={detectPlatform(lesson.data.videoUrl) ?? undefined}
+            />
+          </div>
+        )
+      }
       <div class="prose mt-8">
         <Content />
       </div>

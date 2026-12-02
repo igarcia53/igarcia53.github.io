@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import LessonProgress from '../../components/LessonProgress.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
 import { getCourses, getLessons, groupLessons, lessonPath, type Course } from '../../lib/content';
 import { kindLabel, levelLabel, tagSlug } from '../../lib/format';
 import { requireSite } from '../../lib/origin';
@@ -101,5 +102,23 @@ const personId = new URL('/#ivan', origin).href;
         </div>
       )
     }
+    <aside class="mt-14 max-w-3xl rounded-lg border border-line p-5" aria-labelledby="curso-siguiente">
+      <h2 id="curso-siguiente" class="text-lg font-semibold tracking-tight">Siguiente paso</h2>
+      <p class="mt-2 text-pretty text-muted">
+        Si este curso encaja con un proyecto real, revisa los clips en Media o escribe con el contexto de tu
+        campus.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/media/" class="rounded-full border border-line px-4 py-2 text-sm font-medium">
+          Ver Media
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper"
+        >
+          Conversemos
+        </a>
+      </div>
+    </aside>
   </article>
 </BaseLayout>

@@ -25,7 +25,8 @@ Las colecciones viven en `src/content/` y se validan en `src/content.config.ts`.
 - `work`: trayectoria
 - `projects`: proyectos. `draft: true` no genera página
 - `blog`: notas. `draft: true` queda fuera del listado y del RSS
-- `courses` y `lessons`: hub EdTech en `/learn`
+- `courses` y `lessons`: hub EdTech en `/learn` (campo opcional `videoUrl` en lecciones)
+- `videos`: clips de TikTok/YouTube en `/media` (solo URL; sin subir archivos)
 
 Las etiquetas tienen página propia (`/projects/etiqueta/...` y `/blog/etiqueta/...`). No hay buscador: el archivo publicado no justifica un índice aparte.
 

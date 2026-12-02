@@ -1,7 +1,8 @@
 ---
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCourses, getLessons } from '../../lib/content';
+import { site } from '../../data/site';
+import { getCourses, getLessons, lessonPath } from '../../lib/content';
 import { levelLabel } from '../../lib/format';
 
 const courses = await getCourses();
@@ -11,51 +12,269 @@ const cards = await Promise.all(
     lessons: await getLessons(course.id),
   })),
 );
+
+const levels = [...new Set(cards.map(({ course }) => course.data.level))];
+const tags = [...new Set(cards.flatMap(({ course }) => course.data.tags))].sort((a, b) =>
+  a.localeCompare(b, 'es'),
+);
+
+const startCourse = cards.find(({ course }) => course.id === 'integraciones-lms') ?? cards[0];
+const startLesson = startCourse?.lessons[0];
 ---
 
 <BaseLayout
   title="EdTech"
-  description="Guías y laboratorios sobre LMS, componentes de Moodle e integraciones entre sistemas."
+  description="Guías y laboratorios sobre integraciones LMS, componentes Moodle y el límite entre SIS y campus virtual."
 >
   <PageHeader
-    eyebrow="LMS"
+    eyebrow="Tres capas"
     title="EdTech"
-    description="Guías y laboratorios para ordenar el trabajo sobre plataformas de aprendizaje. El avance de cada lección se guarda solo en este navegador."
+    description="Guías y laboratorios para ordenar el trabajo sobre plataformas de aprendizaje: arquitectura e integraciones, backend LMS y datos con infraestructura operable. El avance de cada lección se guarda solo en este navegador."
   />
+
   <div class="mx-auto max-w-5xl px-5 py-12">
-    <ul class="grid gap-4">
-      {
-        cards.length === 0 ? (
-          <li>
-            <p class="text-muted">No hay cursos publicados.</p>
-          </li>
-        ) : (
-          cards.map(({ course, lessons }) => (
-          <li>
-            <a href={`/learn/${course.id}/`} class="block rounded-lg border border-line p-5 hover:border-accent">
-              <p class="font-mono text-xs tracking-wide text-muted uppercase">
-                {levelLabel[course.data.level]}
-                {course.data.duration ? ` · ${course.data.duration}` : ''}
-                {` · ${lessons.length} ${lessons.length === 1 ? 'lección' : 'lecciones'}`}
-              </p>
-              <h2 class="mt-2 text-2xl font-semibold tracking-tight">{course.data.title}</h2>
-              <p class="mt-2 max-w-3xl text-pretty text-muted">{course.data.summary}</p>
-              {
-                course.data.tags.length > 0 && (
-                  <ul class="mt-4 flex flex-wrap gap-2">
-                    {course.data.tags.map((tag) => (
-                      <li class="rounded-full border border-line px-2 py-0.5 font-mono text-[11px] tracking-wide text-muted uppercase">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                )
-              }
-            </a>
-          </li>
-          ))
-        )
-      }
-    </ul>
+    <section class="rounded-lg border border-line p-5 md:p-6" aria-labelledby="capas">
+      <h2 id="capas" class="text-xl font-semibold tracking-tight">Cómo está organizado</h2>
+      <p class="mt-2 max-w-3xl text-pretty text-muted">
+        El hub sigue las mismas tres capas del oficio: primero el contrato entre sistemas, luego el
+        componente dentro del LMS y, al final, el límite entre SIS y campus.
+      </p>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        <li>
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">Integraciones</p>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Fuente de verdad, autenticación, errores y reintentos entre un LMS y sistemas externos.
+          </p>
+        </li>
+        <li>
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">Backend LMS</p>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Plugins locales Moodle, límites con el núcleo y prueba en un campus de copia.
+          </p>
+        </li>
+        <li>
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">SIS y datos</p>
+          <p class="mt-2 text-sm text-pretty text-muted">
+            Qué pertenece a la gestión académica, qué al LMS y cómo no mezclar ambos dominios.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    {
+      startCourse && startLesson && (
+        <section class="mt-10 border-t border-line pt-10" aria-labelledby="empezar">
+          <h2 id="empezar" class="text-xl font-semibold tracking-tight">
+            Por dónde empezar
+          </h2>
+          <p class="mt-2 max-w-2xl text-pretty text-muted">
+            Si llegas con un conector a medias o un campus que ya sincroniza datos, empieza por el
+            contrato de integración antes de tocar código.
+          </p>
+          <a
+            href={lessonPath(startLesson)}
+            class="mt-5 flex flex-col gap-2 rounded-lg border border-line p-5 hover:border-accent sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span class="font-mono text-xs tracking-wide text-muted uppercase">
+                Ruta recomendada · {startCourse.course.data.title}
+              </span>
+              <span class="mt-2 block text-lg font-semibold tracking-tight">
+                {startLesson.data.title}
+              </span>
+              {startLesson.data.summary && (
+                <span class="mt-1 block max-w-2xl text-sm text-pretty text-muted">
+                  {startLesson.data.summary}
+                </span>
+              )}
+            </span>
+            <span class="shrink-0 text-sm font-medium text-accent">Abrir lección</span>
+          </a>
+        </section>
+      )
+    }
+
+    <section class="mt-10 border-t border-line pt-10" aria-labelledby="cursos">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="cursos" class="text-xl font-semibold tracking-tight">
+          Cursos
+        </h2>
+        <a href="/media/" class="text-sm text-accent underline underline-offset-4">
+          Ver clips en Media
+        </a>
+      </div>
+
+      <div class="mt-6 space-y-5" data-learn-filters>
+        {
+          levels.length > 1 && (
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-muted uppercase">Nivel</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li>
+                  <button
+                    type="button"
+                    class="rounded-full bg-ink px-3 py-1 text-sm text-paper"
+                    data-filter-level=""
+                    aria-pressed="true"
+                  >
+                    Todos
+                  </button>
+                </li>
+                {levels.map((level) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink"
+                      data-filter-level={level}
+                      aria-pressed="false"
+                    >
+                      {levelLabel[level]}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          tags.length > 0 && (
+            <div>
+              <h3 class="font-mono text-xs tracking-widest text-muted uppercase">Tema</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li>
+                  <button
+                    type="button"
+                    class="rounded-full bg-ink px-3 py-1 text-sm text-paper"
+                    data-filter-tag=""
+                    aria-pressed="true"
+                  >
+                    Todos
+                  </button>
+                </li>
+                {tags.map((tag) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink"
+                      data-filter-tag={tag}
+                      aria-pressed="false"
+                    >
+                      {tag}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+
+      <ul class="mt-8 grid gap-4" data-learn-list>
+        {
+          cards.length === 0 ? (
+            <li>
+              <p class="text-muted">No hay cursos publicados.</p>
+            </li>
+          ) : (
+            cards.map(({ course, lessons }) => (
+              <li
+                data-course-card
+                data-level={course.data.level}
+                data-tags={course.data.tags.join('|')}
+              >
+                <a
+                  href={`/learn/${course.id}/`}
+                  class="block rounded-lg border border-line p-5 hover:border-accent"
+                >
+                  <p class="font-mono text-xs tracking-wide text-muted uppercase">
+                    {levelLabel[course.data.level]}
+                    {course.data.duration ? ` · ${course.data.duration}` : ''}
+                    {` · ${lessons.length} ${lessons.length === 1 ? 'lección' : 'lecciones'}`}
+                  </p>
+                  <h3 class="mt-2 text-2xl font-semibold tracking-tight">{course.data.title}</h3>
+                  <p class="mt-2 max-w-3xl text-pretty text-muted">{course.data.summary}</p>
+                  {course.data.tags.length > 0 && (
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                      {course.data.tags.map((tag) => (
+                        <li class="rounded-full border border-line px-2 py-0.5 font-mono text-[11px] tracking-wide text-muted uppercase">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </a>
+              </li>
+            ))
+          )
+        }
+      </ul>
+      <p class="mt-4 hidden text-sm text-muted" data-learn-empty>
+        No hay cursos con ese filtro.
+      </p>
+    </section>
+
+    <section class="mt-12 border-t border-line pt-10" aria-labelledby="conversar">
+      <h2 id="conversar" class="text-xl font-semibold tracking-tight">
+        ¿Integrar o escalar tu campus?
+      </h2>
+      <p class="mt-2 max-w-2xl text-pretty text-muted">
+        Si el hub no cubre tu caso, escribe y lo vemos con el contexto de tu LMS, SIS o conector.
+      </p>
+      <a
+        href={`mailto:${site.email}`}
+        class="mt-5 inline-flex rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper"
+      >
+        Escribir a {site.email}
+      </a>
+    </section>
   </div>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-learn-filters]');
+  const list = document.querySelector('[data-learn-list]');
+  const empty = document.querySelector('[data-learn-empty]');
+  if (root && list) {
+    let level = '';
+    let tag = '';
+
+    const active = 'rounded-full bg-ink px-3 py-1 text-sm text-paper';
+    const idle = 'rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink';
+
+    function paintGroup(selector: string, value: string) {
+      root.querySelectorAll<HTMLButtonElement>(selector).forEach((button) => {
+        const match = (button.dataset.filterLevel ?? button.dataset.filterTag ?? '') === value;
+        button.className = match ? active : idle;
+        button.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+    }
+
+    function apply() {
+      let visible = 0;
+      list.querySelectorAll<HTMLElement>('[data-course-card]').forEach((card) => {
+        const levelOk = !level || card.dataset.level === level;
+        const tags = (card.dataset.tags || '').split('|').filter(Boolean);
+        const tagOk = !tag || tags.includes(tag);
+        const show = levelOk && tagOk;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (empty) empty.classList.toggle('hidden', visible > 0);
+    }
+
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLButtonElement)) return;
+      if (target.dataset.filterLevel !== undefined) {
+        level = target.dataset.filterLevel;
+        paintGroup('[data-filter-level]', level);
+        apply();
+      }
+      if (target.dataset.filterTag !== undefined) {
+        tag = target.dataset.filterTag;
+        paintGroup('[data-filter-tag]', tag);
+        apply();
+      }
+    });
+  }
+</script>

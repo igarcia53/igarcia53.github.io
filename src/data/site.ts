@@ -1,8 +1,8 @@
 export const site = {
   name: 'Ivan Garcia Vega',
-  role: 'Ingeniero de sistemas',
+  role: 'Cofundador en EduSynth · Arquitecto de integraciones LMS & APIs',
   description:
-    'Ingeniero de sistemas especializado en la arquitectura de plataformas educativas, el desarrollo sobre LMS y la infraestructura que las opera.',
+    'Cofundador de EduSynth (QORASUITE). Arquitecto de integraciones LMS y APIs con más de 10 años en EdTech: PHP, Laravel, Moodle (MCCC) y Ruby.',
   url: 'https://igarcia53.github.io',
   email: 'iva.gar.veg@gmail.com',
   linkedin: 'https://www.linkedin.com/in/igarciavega/',
@@ -10,7 +10,7 @@ export const site = {
   twitterHandle: '@ivangarciavega3',
   cvPath: '/cv/CV_Ivan_Garcia_Vega_full.pdf',
   ogImage: '/open-graph.png',
-  ogImageAlt: 'Ivan Garcia Vega, ingeniería de sistemas, LMS y EdTech.',
+  ogImageAlt: 'Ivan Garcia Vega, EduSynth, LMS e integraciones EdTech.',
   locale: 'es',
   ogLocale: 'es_PE',
 } as const;
@@ -26,6 +26,8 @@ export const knowsAbout = [
   'Ruby',
   'MySQL',
   'Docker',
+  'EdTech',
+  'SIS',
 ] as const;
 
 export const nav = [
@@ -34,12 +36,13 @@ export const nav = [
   { href: '/projects/', label: 'Proyectos' },
   { href: '/blog/', label: 'Blog' },
   { href: '/learn/', label: 'EdTech' },
+  { href: '/media/', label: 'Media' },
 ] as const;
 
 export const skills = [
   {
     label: 'Arquitectura',
-    items: ['Integraciones', 'APIs', 'LMS'],
+    items: ['Integraciones', 'APIs', 'LMS', 'SIS'],
   },
   {
     label: 'Desarrollo',
@@ -55,6 +58,6 @@ export const skills = [
   },
   {
     label: 'Plataformas',
-    items: ['Moodle', 'Google Workspace'],
+    items: ['Moodle (MCCC)', 'Google Workspace'],
   },
 ] as const;
